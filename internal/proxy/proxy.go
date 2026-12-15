@@ -242,6 +242,17 @@ func (p *Proxy) fromServer(m rpc.Msg) {
 	switch {
 	case m.IsResponse():
 		if rpc.InternalID(m.ID()) {
+			// Check the proxy's own tool lists here, in the order the server
+			// answered, so a slow, older list can never undo a newer one.
+			p.mu.Lock()
+			c, ok := p.pending[m.IDKey()]
+			delete(p.pending, m.IDKey())
+			p.mu.Unlock()
+			if ok && c.method == "tools/list" {
+				if res := m.Result(); res != nil {
+					p.filterList(res)
+				}
+			}
 			p.deliver(m)
 			return
 		}
@@ -409,10 +420,14 @@ func (p *Proxy) request(w *rpc.Writer, method string, params map[string]any, tim
 	key := rpc.IDKey(id)
 	p.mu.Lock()
 	p.waiters[key] = ch
+	if method == "tools/list" {
+		p.pending[key] = call{method: method}
+	}
 	p.mu.Unlock()
 	defer func() {
 		p.mu.Lock()
 		delete(p.waiters, key)
+		delete(p.pending, key)
 		p.mu.Unlock()
 	}()
 	if err := w.Write(rpc.Request(id, method, params)); err != nil {
@@ -471,7 +486,7 @@ func (p *Proxy) ensureTools(force bool) error {
 		if res == nil {
 			return errors.New("server sent no result")
 		}
-		p.filterList(res)
+		// fromServer has already checked this page with filterList.
 		next, _ := res["nextCursor"].(string)
 		if next == "" {
 			return nil
