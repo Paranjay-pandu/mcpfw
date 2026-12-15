@@ -27,6 +27,8 @@ The firewall fails closed: a message it can't parse is dropped, a call to a tool
 
 ## Install
 
+Download a binary for macOS, Linux or Windows from the [releases page](https://github.com/Paranjay-pandu/mcpfw/releases), or install with Go:
+
 ```sh
 go install github.com/Paranjay-pandu/mcpfw/cmd/mcpfw@latest
 ```
@@ -159,6 +161,10 @@ go test -race ./...
 ```
 
 The tests include an in-process MCP server that tries the attacks above against the proxy.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md), and please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## Security
 

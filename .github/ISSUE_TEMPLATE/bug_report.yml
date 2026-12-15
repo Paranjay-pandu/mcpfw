@@ -1,0 +1,34 @@
+name: Bug report
+description: mcpfw did something wrong that isn't a security bypass.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: If a tool, a call or a secret got past mcpfw, please use the security report link instead of this form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what mcpfw did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The server you ran (name and version), your mcpfw config if any, and the MCP messages or tool definition involved. Remove any real secrets.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: mcpfw version
+      description: Output of `mcpfw version`.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and OS
+      placeholder: Claude Desktop on macOS 15, Cursor on Windows 11, ...

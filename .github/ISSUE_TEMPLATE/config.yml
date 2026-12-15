@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a way past mcpfw (security)
+    url: https://github.com/Paranjay-pandu/mcpfw/security/advisories/new
+    about: Please report bypasses privately, not in a public issue.

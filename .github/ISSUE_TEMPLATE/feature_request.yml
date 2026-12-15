@@ -1,0 +1,22 @@
+name: Feature or new rule
+description: Suggest a feature, a scanner rule or a shell pattern.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What attack or annoyance should mcpfw handle? Link a real example or write-up if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like mcpfw to do
+    validations:
+      required: true
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: What it must not flag
+      description: For a new rule, examples of ordinary text or calls that should stay allowed.

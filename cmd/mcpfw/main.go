@@ -26,7 +26,8 @@ import (
 	"github.com/Paranjay-pandu/mcpfw/internal/scan"
 )
 
-const version = "0.1.0-dev"
+// version is set at release time with -ldflags "-X main.version=...".
+var version = "0.1.0-dev"
 
 const usage = `mcpfw: a local firewall for MCP servers
 
