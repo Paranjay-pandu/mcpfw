@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go vet ./...
+      - run: go test -race ./...
+      - name: scan the demo server
+        shell: bash
+        run: |
+          go build -o mcpfw ./cmd/mcpfw
+          go build -o demo-server ./examples/demo-server
+          # The demo server has a poisoned tool, so scan must exit 1.
+          if ./mcpfw scan -- ./demo-server; then echo "scan missed the poisoned tool"; exit 1; fi

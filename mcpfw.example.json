@@ -1,0 +1,37 @@
+{
+  "defaults": {
+    "default": "allow",
+    "packs": { "secrets": "deny", "shell": "ask", "roots": "deny" },
+    "pin": "tofu",
+    "quarantine": "high",
+    "redact": true,
+    "ask_timeout_seconds": 120
+  },
+  "servers": {
+    "filesystem": {
+      "roots": ["~/code/my-project"],
+      "rules": [
+        { "tool": "read_*", "action": "allow" },
+        { "tool": "list_*", "action": "allow" },
+        { "tool": "write_*", "action": "ask", "reason": "writes need a person's yes" },
+        { "tool": "move_file", "action": "deny", "reason": "moves are done by hand" }
+      ],
+      "arg_rules": [
+        { "tool": "*", "arg": "path", "match": "\\.(pem|key|p12)$", "action": "deny", "reason": "key files stay private" }
+      ]
+    },
+    "github": {
+      "pin": "strict",
+      "rules": [
+        { "tool": "delete_*", "action": "deny" },
+        { "tool": "merge_pull_request", "action": "ask" },
+        { "tool": "push_files", "action": "ask" }
+      ]
+    },
+    "shell": {
+      "default": "ask",
+      "packs": { "shell": "deny" },
+      "shell_args": ["command", "cmd"]
+    }
+  }
+}
