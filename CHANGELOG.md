@@ -4,7 +4,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.0] - 2026-12-15
 
 First release.
 
@@ -17,3 +17,6 @@ First release.
 - A JSONL audit log that never stores argument values.
 - `mcpfw scan`, `wrap`, `pins`, `approve`, `forget` and `policy` commands.
 - A misbehaving demo server for trying it out.
+
+[Unreleased]: https://github.com/Paranjay-pandu/mcpfw/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Paranjay-pandu/mcpfw/releases/tag/v0.1.0
